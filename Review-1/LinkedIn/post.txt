@@ -1,0 +1,7 @@
+One corrected absence moved our example student from 70% to 75%. What should change on the screen when a teacher saves that correction?
+
+For PS-42, we built Rollmark in React and TypeScript. Our article follows one mark from roll call to a monthly report and explains why we calculate the percentage every time the register changes.
+
+How does your class handle approved leave in the attendance calculation?
+
+#ReactJS #TypeScript #DesignThinking #StudentProjects

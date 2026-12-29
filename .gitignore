@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tmp/
+.local/
+private/
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*Responses*.csv
+*responses*.xlsx
+**/certificates/*.pdf
+PS-42-Review-1-source.zip

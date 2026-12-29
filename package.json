@@ -1,0 +1,31 @@
+{
+  "name": "rollmark-ps42",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite Review-1",
+    "build": "tsc --noEmit -p Review-1 && vite build Review-1",
+    "preview": "vite preview Review-1",
+    "test": "node --test tests/*.test.js",
+    "survey": "node Review-1/survey/analyse.js",
+    "sample": "node Review-1/survey/simulate.js",
+    "format": "prettier --write Review-1/src Review-1/survey/*.js tests Review-1/vite.config.js Review-1/tsconfig.json Review-1/index.html"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "lucide-react": "^0.545.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.9.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "csv-parse": "^6.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.7"
+  }
+}

@@ -5,6 +5,7 @@ import {
   saveRoll,
   summarise,
   countMarks,
+  classOverview,
   monthRange,
   percentage,
   reportCsv,
@@ -58,6 +59,54 @@ test('bulk totals ignore unmarked records, search ignores case and whitespace', 
   assert.ok(matches(row, '  rao'))
   assert.ok(matches(row, 'a1'))
 })
+
+const group = [row, { id: 'A2' }]
+const today = '2026-02-02'
+const friday = '2026-01-30'
+const rolls = {
+  [today]: { A1: 'Present', A2: 'Leave', B1: 'Absent' },
+  '2026-02-03': { A1: 'Absent', A2: 'Absent' },
+  '2026-02-01': { B1: 'Present' },
+  '2026-01-31': {},
+  [friday]: { A1: 'Absent', A2: 'Leave' },
+  '2026-01-29': { A1: 'Present', A2: 'Present' },
+}
+test('the last class can cross a month boundary and have zero present students', () => {
+  const { days, counts, changes } = classOverview(rolls, group, today)
+  assert.deepEqual(
+    days.map((day) => day.date),
+    ['2026-01-29', friday, today]
+  )
+  assert.equal(counts.Absent, 0)
+  assert.deepEqual(changes, {
+    Present: { date: friday, change: 1 },
+    Absent: { date: friday, change: -1 },
+    Leave: { date: friday, change: 0 },
+  })
+  const other = classOverview(rolls, [{ id: 'B1' }], today)
+  assert.deepEqual(other.changes.Absent, { date: '2026-02-01', change: 1 })
+})
+test('missing or incomplete rolls never imply a change in attendance', () => {
+  for (const data of [
+    {},
+    { [today]: rolls[today] },
+    { ...rolls, [today]: { B1: 'Present' } },
+    { ...rolls, [today]: { A1: 'Present' } },
+    { ...rolls, [friday]: { A1: 'Absent' } },
+  ]) {
+    assert.deepEqual(classOverview(data, group, today).changes, {})
+  }
+  assert.equal(classOverview(rolls, group, '2026-02-01').counts.Absent, 0)
+})
+test('correcting the previous roll recalculates the comparison without changing today', () => {
+  const corrected = saveRoll(rolls, friday, { A1: 'Present' })
+  const result = classOverview(corrected, group, today)
+  assert.equal(result.changes.Present.change, 0)
+  assert.equal(result.changes.Absent.change, 0)
+  assert.deepEqual(result.counts, classOverview(rolls, group, today).counts)
+  assert.equal(rolls[friday].A1, 'Absent')
+})
+
 test('CSV includes exactly the supplied filtered rows, dates and quoted names', () => {
   const summary = summarise(records, 'A1', ...dates)
   const out = parse(reportCsv([{ student: row, summary }], ...dates), { columns: true })

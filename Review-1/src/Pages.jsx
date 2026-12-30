@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from './AuthContext'
 import {
-  countMarks,
+  classOverview,
   formatDate,
   monthRange,
   percentage,
@@ -62,11 +62,7 @@ export function Dashboard() {
   const low = rows.filter((r) => r.summary.low).sort((a, b) => a.summary.rate - b.summary.rate)
   const [params, setParams] = useSearchParams()
   const saved = params.get('saved')
-  const days = Object.keys(records)
-    .sort()
-    .filter((date) => group.some((s) => records[date][s.id]))
-    .map((date) => ({ date, ...countMarks(group.map((s) => records[date][s.id])) }))
-  const counts = countMarks(rows.map((r) => r.status))
+  const { days, counts, changes } = classOverview(records, group, today)
   return (
     <>
       <Heading
@@ -110,7 +106,8 @@ export function Dashboard() {
             value={counts[s]}
             note={percentage((counts[s] * 100) / group.length)}
             trend={days.slice(-10).map((d) => d[s])}
-            description="Share of the class today. The line shows counts for the last 10 classes."
+            comparison={changes[s]}
+            description="Today's share of the class. The line covers up to 10 classes. The change compares student counts with the previous class when both rolls are complete."
           />
         ))}
       </section>

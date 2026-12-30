@@ -22,6 +22,28 @@ export function countMarks(values) {
   for (const mark of values) if (statuses.includes(mark)) totals[mark]++
   return totals
 }
+export function classOverview(records, group, today) {
+  const days = Object.keys(records)
+    .filter((date) => date <= today)
+    .sort()
+    .map((date) => ({ date, ...countMarks(group.map(({ id }) => records[date][id])) }))
+    .filter((day) => statuses.some((status) => day[status] > 0))
+
+  const latest = days.at(-1)
+  const previous = days.at(-2)
+  const current = latest?.date === today ? latest : undefined
+  const counts = current ?? countMarks([])
+
+  // A missing mark could look like a drop. Compare only two complete rolls.
+  const complete = (day) => day && day.Present + day.Absent + day.Leave === group.length
+  const changes = {}
+  if (complete(current) && complete(previous)) {
+    for (const status of statuses) {
+      changes[status] = { date: previous.date, change: current[status] - previous[status] }
+    }
+  }
+  return { days, counts, changes }
+}
 export function summarise(records, id, start, end) {
   const history = Object.keys(records)
     .filter((day) => day >= start && day <= end && records[day][id])

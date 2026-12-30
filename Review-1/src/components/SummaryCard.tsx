@@ -1,5 +1,8 @@
 import { useId, useState } from 'react'
-import { Info, type LucideIcon } from 'lucide-react'
+import { Info, Minus, TrendingDown, TrendingUp, type LucideIcon } from 'lucide-react'
+import { formatDate } from '../attendance'
+
+type Comparison = { date: string; change: number }
 
 type Props = {
   label: string
@@ -9,7 +12,37 @@ type Props = {
   description: string
   trend?: number[]
   note?: string
+  comparison?: Comparison
 }
+function ClassComparison({ date, change }: Comparison) {
+  const Direction = change > 0 ? TrendingUp : change < 0 ? TrendingDown : Minus
+  const label = change === 0 ? 'Same' : Math.abs(change) + (change > 0 ? ' more' : ' fewer')
+  return (
+    <small className="comparison">
+      <b>
+        <Direction size={14} aria-hidden="true" />
+        {label}
+      </b>
+      <span>
+        {change === 0 ? 'as' : 'than'}{' '}
+        <time dateTime={date} title={formatDate(date)}>
+          {formatDate(date, { day: 'numeric', month: 'short' })}
+        </time>
+      </span>
+    </small>
+  )
+}
+
+function trendPoints(trend: number[] = []) {
+  if (trend.length < 2) return []
+  const min = Math.min(...trend)
+  const span = Math.max(...trend) - min
+  return trend.map((v, i) => [
+    (i * 96) / (trend.length - 1),
+    span ? 30 - (24 * (v - min)) / span : 20,
+  ])
+}
+
 export default function SummaryCard({
   label,
   value,
@@ -18,16 +51,13 @@ export default function SummaryCard({
   description,
   trend,
   note,
+  comparison,
 }: Props) {
   const [showInfo, setShowInfo] = useState<boolean>(false)
   const id = useId()
-  const points = trend?.map((v, i) => {
-    const min = Math.min(...trend),
-      span = Math.max(...trend) - min
-    return [(i * 96) / (trend.length - 1), span ? 30 - (24 * (v - min)) / span : 20]
-  })
+  const points = trendPoints(trend)
   const line = points
-    ?.map(([x, y], i) => {
+    .map(([x, y], i) => {
       if (i === 0) return 'M0 ' + y
       const [lastX, lastY] = points[i - 1]
       return 'C' + [(x + lastX) / 2, lastY, (x + lastX) / 2, y, x, y].join(' ')
@@ -61,7 +91,7 @@ export default function SummaryCard({
       <div className="statline">
         <strong>{value}</strong>
         {note && <span>{note}</span>}
-        {points && points.length > 1 && (
+        {points.length > 1 && (
           <svg aria-hidden="true" viewBox="0 0 98 40">
             <defs>
               <linearGradient id={id} x2="0" y2="1">
@@ -80,6 +110,7 @@ export default function SummaryCard({
           </svg>
         )}
       </div>
+      {comparison && <ClassComparison {...comparison} />}
     </article>
   )
 }

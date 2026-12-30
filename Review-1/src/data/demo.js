@@ -6,7 +6,7 @@ export const roster = Object.entries(names).flatMap(([section, list]) =>
   list.map((name, i) => ({ name, section, id: section + '-' + String(i + 1).padStart(3, '0') }))
 )
 
-// Deterministic fictional registers for a rolling demo. No survey data is used.
+// Generate the same fictional register for a given starting date.
 export function seedRecords(today) {
   const records = {}
   const date = new Date(today + 'T12:00:00')

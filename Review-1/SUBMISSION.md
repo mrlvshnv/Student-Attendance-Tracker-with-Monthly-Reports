@@ -22,6 +22,7 @@ These assignments are suggestions. Replace them with actual work and links to au
 
 ## Evidence to complete
 
+- [Live Review 1 demo](https://mrlvshnv.github.io/Student-Attendance-Tracker-with-Monthly-Reports/) · [GitHub Actions runs](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports/actions/workflows/pages.yml) · [Workflow source](../.github/workflows/pages.yml)
 - GitHub repository — [mrlvshnv / Student Attendance Tracker with Monthly Reports](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports) · Public.
 - Published LinkedIn article — pending.
 - Survey — published 29 December 2026. Collection is open. Report actual response dates and institution counts after collection.

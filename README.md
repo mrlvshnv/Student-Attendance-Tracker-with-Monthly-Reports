@@ -7,20 +7,20 @@
 
 A React classroom register for teachers and class representatives. Mark a class, correct a previous day and trace the effect of that change in a student’s monthly report.
 
-[Interactive prototype](https://www.figma.com/proto/PB1O0TmElo4jG0Yo7A3FDL/Rollmark?page-id=0%3A1&node-id=3-1423&scaling=scale-down&starting-point-node-id=3%3A1423) · [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdWUwKhbi7UDgpHYYEdKLGLcuvJKyBQyJU2pp4zWt8OKcc9Ng/viewform?usp=header) · [Review checklist](Review-1/SUBMISSION.md) · [Article kit](Review-1/LinkedIn/README.md)
+[Interactive prototype](https://www.figma.com/proto/PB1O0TmElo4jG0Yo7A3FDL/Rollmark?page-id=0%3A1&node-id=3-1423&scaling=scale-down&starting-point-node-id=3%3A1423) · [Run in VS Code](VSCode.md) · [Review checklist](Review-1/SUBMISSION.md) · [Article kit](Review-1/LinkedIn/README.md)
 
 ![How data moves through Rollmark](Review-1/LinkedIn/architecture.png)
 
 ## Run locally
 
-Use Node.js 22.12+ or a compatible newer release and npm. In the **repository root** run
+Use Node.js 22.12+ or a compatible newer release and npm. Open [Rollmark.code-workspace](Rollmark.code-workspace) in VS Code or open the folder containing `package.json`. Run these commands in the terminal at the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The default session is a fictional teacher. Choose the avatar and **Switch account** for the mock teacher, student or admin sign-in. No password is needed. Run `npm test` for the calculation and survey tests, `npm run build` for TypeScript checks and a production bundle, and `npm run preview` to preview that bundle.
+Open the local URL printed by Vite. In Windows PowerShell you can use `npm.cmd` in place of `npm`. The default session is a fictional teacher. Choose the avatar and **Switch account** for the mock teacher, student or admin sign-in. No password is needed. Run `npm test` for the attendance and CSV tests, `npm run build` for TypeScript checks and a production bundle, and `npm run preview` to preview that bundle.
 
 ## GitHub Actions and Pages
 
@@ -43,9 +43,9 @@ The demo includes 64 fictional students across two sections. It creates 55 sampl
 
 **Data flow.** [App.jsx](Review-1/src/App.jsx) owns the student list and saved registers. [AttendanceForm](Review-1/src/components/AttendanceForm.tsx) controls drafts, [StudentRow](Review-1/src/components/StudentRow.tsx) passes a typed choice up, and an immutable date update preserves other classes. [SummaryCard](Review-1/src/components/SummaryCard.tsx) receives derived values. [Pages.jsx](Review-1/src/Pages.jsx) uses the same filtered rows for the report and CSV.
 
-## Research and evidence
+## Review 1 demonstration
 
-[Survey workflow](Review-1/survey/README.md) explains the 200-response target, recruitment, private CSV import and analysis. All files prefixed **SIMULATED** are test fixtures. Do not present them as survey findings. Use the [review handout](Review-1/output/pdf/PS-42-Review-1.pdf) for the demo.
+Use the [review handout](Review-1/output/pdf/PS-42-Review-1.pdf) to walk through one correction. Start with the student's dated history, save a corrected mark as the teacher and check the new percentage in the report. The [LinkedIn article](Review-1/LinkedIn/article.md) explains the example and the design choices behind it.
 
 | Name | Proposed responsibility |
 | --- | --- |

@@ -12,7 +12,7 @@ npm test
 npm run build
 ```
 
-Confirm that the repository owner has invited you as a collaborator. Keep all raw survey exports and certificate files in the ignored `private/` directory.
+Confirm that the repository owner has invited you as a collaborator. Keep certificate files in the ignored `private/certificates/` directory.
 
 ## Individual work
 

@@ -9,7 +9,7 @@ private/
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
-*Responses*.csv
-*responses*.xlsx
 **/certificates/*.pdf
 PS-42-Review-1-source.zip
+Rollmark-VSCode/
+Rollmark-VSCode.zip

@@ -1,0 +1,38 @@
+{
+  "folders": [{ "path": "." }],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Rollmark: Install dependencies",
+        "type": "shell",
+        "command": "npm ci",
+        "windows": { "command": "npm.cmd ci" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Rollmark: Start app",
+        "type": "shell",
+        "command": "npm run dev",
+        "windows": { "command": "npm.cmd run dev" },
+        "problemMatcher": []
+      },
+      {
+        "label": "Rollmark: Test",
+        "type": "shell",
+        "command": "npm test",
+        "windows": { "command": "npm.cmd test" },
+        "group": { "kind": "test", "isDefault": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Rollmark: Build",
+        "type": "shell",
+        "command": "npm run build",
+        "windows": { "command": "npm.cmd run build" },
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": "$tsc"
+      }
+    ]
+  }
+}

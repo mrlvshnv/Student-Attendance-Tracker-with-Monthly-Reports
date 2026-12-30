@@ -27,7 +27,7 @@ import { Dashboard, MarkPage, Reports, Directory, StudentPage, NotFound } from '
 function Brand() {
   return (
     <span className="brand">
-      <img width="36" height="36" src="/mark.svg" alt="" />
+      <img width="36" height="36" src={import.meta.env.BASE_URL + 'mark.svg'} alt="" />
       Rollmark
     </span>
   )

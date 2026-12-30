@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open the **Local** address printed by Vite, usually [http://localhost:5173/](http://localhost:5173/). If that port is busy, use the address in the terminal. Keep the terminal running. Press **Ctrl+C** to stop. For later sessions, run just `npm.cmd run dev`. Repeat `npm.cmd ci` after a dependency change.
+Open the **Local** address printed by Vite, usually [http://127.0.0.1:5173/](http://127.0.0.1:5173/). If that port is busy, use the address in the terminal. Keep the terminal running. Press **Ctrl+C** to stop. For later sessions, run just `npm.cmd run dev`. Repeat `npm.cmd ci` after a dependency change.
 
 On macOS or Linux use `npm ci` and `npm run dev`. The first install downloads the packages. The app runs locally with fictional student records and needs no database, account credentials or API keys.
 

@@ -13,7 +13,7 @@ These assignments are suggestions. Replace them with actual work and links to au
 
 | Criterion | Evidence available | Still needed |
 | --- | --- | --- |
-| Article and interactive UI | [Figma prototype](https://www.figma.com/proto/PB1O0TmElo4jG0Yo7A3FDL/Rollmark?page-id=0%3A1&node-id=3-1423&scaling=scale-down&starting-point-node-id=3%3A1423) · [Design](https://www.figma.com/design/PB1O0TmElo4jG0Yo7A3FDL?node-id=3-1423) · [LinkedIn kit](LinkedIn/README.md) · [Live form](https://docs.google.com/forms/d/e/1FAIpQLSdWUwKhbi7UDgpHYYEdKLGLcuvJKyBQyJU2pp4zWt8OKcc9Ng/viewform?usp=header) | Signed-out walkthrough verified. Collect genuine responses, review the DTI findings and publish the article. |
+| Article and interactive UI | [Figma prototype](https://www.figma.com/proto/PB1O0TmElo4jG0Yo7A3FDL/Rollmark?page-id=0%3A1&node-id=3-1423&scaling=scale-down&starting-point-node-id=3%3A1423) · [Design](https://www.figma.com/design/PB1O0TmElo4jG0Yo7A3FDL?node-id=3-1423) · [LinkedIn kit](LinkedIn/README.md) | Show the student journey, publish the article and add its link below. |
 | Component design and data flow | [StudentRow](src/components/StudentRow.tsx), [AttendanceForm](src/components/AttendanceForm.tsx), [SummaryCard](src/components/SummaryCard.tsx), [calculations](src/attendance.js) | Demonstrate an edit and explain which state changed. |
 | Routing | [Nested pages and dynamic student IDs](src/App.jsx) | Show direct navigation, account switch and missing page. |
 | JSX and TypeScript | [JSX pages](src/Pages.jsx), [model](src/model.ts) and three typed components | Each student needs to contribute to a TSX component and explain it. |
@@ -25,12 +25,12 @@ These assignments are suggestions. Replace them with actual work and links to au
 - [Live Review 1 demo](https://mrlvshnv.github.io/Student-Attendance-Tracker-with-Monthly-Reports/) · [GitHub Actions runs](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports/actions/workflows/pages.yml) · [Workflow source](../.github/workflows/pages.yml)
 - GitHub repository — [mrlvshnv / Student Attendance Tracker with Monthly Reports](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports) · Public.
 - Published LinkedIn article — pending.
-- Survey — published 29 December 2026. Collection is open. Report actual response dates and institution counts after collection.
+- [VS Code setup](../VSCode.md) · [Review handout](output/pdf/PS-42-Review-1.pdf)
 - Contributions — [Vaishnav’s initial commits](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports/commits/main/?author=mrlvshnv). Add reviewed contributions by Sushanth and Yusuf.
 - Certificate 1 — course complete, evidence to be added privately.
 - Certificate 2 — course complete, evidence to be added privately.
 
-Keep private certificate files, personal contact details and raw survey submissions out of public Git history. Confirm any individual certificate submission instructions with the faculty.
+Keep private certificate files and personal contact details out of public Git history. Confirm any individual certificate submission instructions with the faculty.
 
 ## Demo and viva
 

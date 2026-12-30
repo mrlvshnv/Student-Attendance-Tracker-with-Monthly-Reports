@@ -422,6 +422,22 @@ a.primary:hover {
   color: var(--color);
   overflow: visible;
 }
+.comparison,
+.comparison b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.comparison {
+  flex-wrap: wrap;
+  margin-top: 8px;
+  color: #52625e;
+}
+.comparison b {
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
 .insights {
   grid-template-columns: minmax(0, 1.92fr) minmax(326px, 1fr);
 }

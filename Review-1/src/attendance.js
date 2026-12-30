@@ -55,6 +55,11 @@ export function summarise(records, id, start, end) {
   const rate = counted ? (totals.Present * 100) / counted : null
   return { ...totals, rate, low: rate !== null && rate < minimum, history }
 }
+/** @param {import('./model').Day[]} history */
+export function missedDays(history) {
+  // Filter after summarising so leave and unmarked days never count as absences.
+  return history.filter((day) => day.status === 'Absent')
+}
 export function saveRoll(records, day, marks) {
   // Keep other classes' marks for this date and never mutate a previous render.
   return { ...records, [day]: { ...records[day], ...marks } }

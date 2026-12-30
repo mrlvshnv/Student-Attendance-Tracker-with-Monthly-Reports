@@ -1,5 +1,7 @@
 # Rollmark
 
+[Open the live app](https://mrlvshnv.github.io/Student-Attendance-Tracker-with-Monthly-Reports/) · [Deployment history](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports/actions/workflows/pages.yml) · [![Test and deploy Rollmark](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/mrlvshnv/Student-Attendance-Tracker-with-Monthly-Reports/actions/workflows/pages.yml)
+
 **PS-42 · Student Attendance Tracker with Monthly Reports**  
 26SC1204E · Full Stack Development – Front End Frameworks · Review 1
 
@@ -19,6 +21,12 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. The default session is a fictional teacher. Choose the avatar and **Switch account** for the mock teacher, student or admin sign-in. No password is needed. Run `npm test` for the calculation and survey tests, `npm run build` for TypeScript checks and a production bundle, and `npm run preview` to preview that bundle.
+
+## GitHub Actions and Pages
+
+The [workflow](.github/workflows/pages.yml) installs from the lockfile, runs the tests, checks TypeScript and builds the app on pull requests and pushes to `main`. A successful push to `main` publishes the contents of `Review-1/dist` to GitHub Pages. You can also run the workflow manually on `main`. In the repository’s Pages settings, keep **GitHub Actions** selected as the publishing source.
+
+The deployed app uses hash routes so [monthly reports](https://mrlvshnv.github.io/Student-Attendance-Tracker-with-Monthly-Reports/#/reports) and [the attendance form](https://mrlvshnv.github.io/Student-Attendance-Tracker-with-Monthly-Reports/#/mark-attendance) open directly and survive page reloads. Local development keeps the paths shown below. Refreshing loads the original demo records again.
 
 ## Review 1 scope
 
@@ -55,4 +63,4 @@ Only Review 1 is included. Future review folders are reserved locally and remain
 | --- | --- |
 | Review 2 | Load mock JSON with fetch, save via Axios, add request feedback and richer interactive charts. |
 | Review 3 | Persistent class and student CRUD, validated forms and expanded role controls. |
-| Review 4 | Reachable API, deployment pipeline, accessibility and performance checks, live demo and final tests. |
+| Review 4 | Reachable API, deployment checks, accessibility and performance review, live demo and final tests. |

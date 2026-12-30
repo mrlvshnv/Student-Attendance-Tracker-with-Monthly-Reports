@@ -28,6 +28,7 @@ import {
 import { sections } from './data/demo'
 import SummaryCard from './components/SummaryCard'
 import AttendanceForm from './components/AttendanceForm'
+import AttendanceHistory from './components/AttendanceHistory'
 import Trend from './components/Trend'
 import { Identity } from './components/StudentRow'
 import Register, { Rows } from './components/Register'
@@ -395,13 +396,7 @@ export function StudentPage() {
       <section className="panel history">
         <h2>Daily history</h2>
         <p>{formula}</p>
-        {stats.history.map((d) => (
-          <div className="between" key={d.date}>
-            {formatDate(d.date)}
-            <span className={'pill ' + d.status}>{d.status}</span>
-          </div>
-        ))}
-        {!stats.history.length && <p className="empty">No marks this month.</p>}
+        <AttendanceHistory key={student.id} name={student.name} history={stats.history} />
       </section>
     </>
   )

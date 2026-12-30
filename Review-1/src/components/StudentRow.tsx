@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, Check, X, Clock3, TriangleAlert } from 'lucide-react'
 import type { Student, Status, Summary } from '../model'
-import { formatDate, percentage } from '../attendance'
+import { percentage } from '../attendance'
+import AttendanceHistory from './AttendanceHistory'
 
 const choices = [
   { label: 'Present', Icon: Check },
@@ -60,7 +61,6 @@ export default function StudentRow(props: Props) {
     )
   const { summary } = props
   const report = props.mode === 'report'
-  const days = summary.history
   return (
     <>
       <tr>
@@ -93,7 +93,7 @@ export default function StudentRow(props: Props) {
         <td>
           <button
             className="expand"
-            aria-label={'Show dates for ' + student.name}
+            aria-label={(expanded ? 'Hide dates for ' : 'Show dates for ') + student.name}
             aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}
           >
@@ -104,15 +104,7 @@ export default function StudentRow(props: Props) {
       {expanded && (
         <tr>
           <td colSpan={report ? 6 : 4} className="expanded">
-            <div className="dates">
-              {days.length
-                ? days.map((item) => (
-                    <span key={item.date} className={'pill ' + item.status}>
-                      {formatDate(item.date, { day: 'numeric', month: 'short' })} · {item.status}
-                    </span>
-                  ))
-                : 'No saved dates in this period.'}
-            </div>
+            <AttendanceHistory name={student.name} history={summary.history} compact />
           </td>
         </tr>
       )}

@@ -6,6 +6,7 @@ import {
   summarise,
   countMarks,
   classOverview,
+  missedDays,
   monthRange,
   percentage,
   reportCsv,
@@ -34,6 +35,32 @@ test('75% passes, leave and missing marks are excluded', () => {
   assert.equal(stats.rate, 75)
   assert.equal(stats.low, false)
   assert.equal(stats.Leave, 1)
+})
+test('missed days exclude leave, unmarked days and other students without changing the report', () => {
+  const summary = summarise(records, row.id, ...dates)
+  const before = structuredClone(summary)
+  const csv = reportCsv([{ student: row, summary }], ...dates)
+  assert.deepEqual(missedDays(summary.history), [{ date: '2024-02-05', status: 'Absent' }])
+  assert.deepEqual(summary, before)
+  assert.equal(summary.Present + summary.Absent, 4)
+  assert.equal(summary.rate, 75)
+  assert.equal(summary.low, false)
+  assert.equal(reportCsv([{ student: row, summary }], ...dates), csv)
+})
+test('missed days follow corrections and preserve newest-first order within the selected range', () => {
+  const corrected = saveRoll(records, '2024-02-01', { A1: 'Absent' })
+  const summary = summarise(corrected, row.id, ...dates)
+  assert.deepEqual(
+    missedDays(summary.history).map((day) => day.date),
+    ['2024-02-05', '2024-02-01']
+  )
+  assert.equal(summary.rate, 50)
+  assert.equal(summary.low, true)
+})
+test('no history, leave-only and perfect attendance have no missed days', () => {
+  for (const day of ['2024-02-04', '2024-02-03', '2024-02-02']) {
+    assert.deepEqual(missedDays(summarise(records, row.id, day, day).history), [])
+  }
 })
 test('correction flags the new value while leaving other sections and prior state alone', () => {
   const next = saveRoll(records, '2024-02-01', { A1: 'Absent' })

@@ -723,6 +723,43 @@ td:last-child:not(:first-child) {
 }
 .expanded {
   background: #f8faf9;
+  white-space: normal;
+}
+.history-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #eaf1ee;
+}
+.history-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  color: #405e55;
+  font-size: 13px;
+}
+.history-filter button:hover {
+  background: #dbe9e3;
+}
+.history-filter button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+.history-filter span {
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff59;
+}
+.history-filter [aria-pressed='true'] span {
+  background: #ffffff26;
 }
 .empty {
   text-align: center;

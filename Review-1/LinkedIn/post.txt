@@ -1,7 +1,9 @@
-One corrected absence moved our example student from 70% to 75%. What should change on the screen when a teacher saves that correction?
+A student sees 70% attendance. One Wednesday was recorded incorrectly. When the teacher corrects it, attendance reaches 75% and the warning clears.
 
-For PS-42, we built Rollmark in React and TypeScript. Our article follows one mark from roll call to a monthly report and explains why we calculate the percentage every time the register changes.
+For our PS-42 project, we built Rollmark so a student can check the dates behind that number. Our article follows a fictional student's correction from the class register to the monthly report and explains how React keeps both views in sync.
 
-How does your class handle approved leave in the attendance calculation?
+Try the demo at https://mrlvshnv.github.io/Student-Attendance-Tracker-with-Monthly-Reports/
+
+How does your college count approved leave?
 
 #ReactJS #TypeScript #DesignThinking #StudentProjects
